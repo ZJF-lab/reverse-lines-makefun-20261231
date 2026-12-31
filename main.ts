@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const graderMode = process.argv.length < 3;
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const inputPath = graderMode
-  ? path.join('/input', fs.readdirSync('/input').find((name) => name.endsWith('.in')) ?? 'input.in')
+  ? path.join(inputDir, fs.readdirSync(inputDir).find((name) => name.endsWith('.in')) ?? 'input.in')
   : process.argv[2];
 const input = fs.readFileSync(inputPath);
 
@@ -32,8 +34,8 @@ if (input.length > 0) {
 
 if (graderMode) {
   const inputName = path.basename(inputPath).replace(/\.in$/, '');
-  fs.mkdirSync('/output', { recursive: true });
-  fs.writeFileSync('/output/' + inputName + '.out', output);
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.writeFileSync(path.join(outputDir, inputName + '.out'), output);
 } else {
   process.stdout.write(output);
 }
